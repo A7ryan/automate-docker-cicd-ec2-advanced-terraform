@@ -1,0 +1,14 @@
+version: '3.8'
+services:
+  app:
+    image: a7ryan/golang-static-webserver:latest
+    container_name: webservice
+    ports:
+      - "80:8080"
+
+  watchtower:
+    image: nickfedor/watchtower:latest
+    container_name: watchtower
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    command: --interval 300 --rolling-restart --cleanup
